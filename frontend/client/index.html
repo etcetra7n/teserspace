@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TeserSpace - Canvas Place</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="scanlines"></div>
+    <div class="grid-bg"></div>
+    
+    <header>
+        <div class="header-glow"></div>
+        <div class="logo-container">
+            <div class="logo-icon">
+                <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <polygon points="50,5 95,27.5 95,72.5 50,95 5,72.5 5,27.5" stroke="url(#logoGradient)" stroke-width="2" fill="none"/>
+                    <polygon points="50,20 80,35 80,65 50,80 20,65 20,35" stroke="url(#logoGradient)" stroke-width="1.5" fill="rgba(0,255,255,0.1)"/>
+                    <circle cx="50" cy="50" r="12" fill="url(#logoGradient)"/>
+                    <defs>
+                        <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#00ffff"/>
+                            <stop offset="50%" stop-color="#a855f7"/>
+                            <stop offset="100%" stop-color="#ff006e"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+            </div>
+            <h1>TESERSPACE</h1>
+        </div>
+        <p class="tagline">// COLLABORATIVE PIXEL MATRIX v2.026</p>
+    </header>
+
+    <main id="container">
+        <div id="hud-panel">
+            <div class="panel-header">
+                <span class="panel-indicator"></span>
+                <span class="panel-title">COLOR MATRIX</span>
+            </div>
+            <div id="color-palette"></div>
+            <div class="panel-divider"></div>
+            <div id="status-container">
+                <span class="status-label">STATUS:</span>
+                <div id="status">AWAITING INPUT...</div>
+            </div>
+        </div>
+
+        <div id="canvas-section">
+            <div class="corner-decor top-left"></div>
+            <div class="corner-decor top-right"></div>
+            <div class="corner-decor bottom-left"></div>
+            <div class="corner-decor bottom-right"></div>
+            <div id="canvas-wrapper">
+                <canvas id="canvas" width="128" height="80"></canvas>
+                <div class="canvas-overlay"></div>
+                <!-- Confirmation Popup -->
+                <div id="confirm-popup" class="confirm-popup hidden">
+                    <div class="popup-header">
+                        <span class="popup-indicator"></span>
+                        <span class="popup-title">CONFIRM PIXEL</span>
+                    </div>
+                    <div class="popup-coords">COORDS: <span id="popup-coords-value">[0, 0]</span></div>
+                    <div class="popup-buttons">
+                        <button id="confirm-btn" class="popup-btn confirm-btn">
+                            <span class="btn-icon">✓</span> CONFIRM
+                        </button>
+                        <button id="cancel-btn" class="popup-btn cancel-btn">
+                            <span class="btn-icon">✕</span> CANCEL
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="canvas-stats">
+                <span class="stat"><span class="stat-label">GRID:</span> 128 × 80</span>
+                <span class="stat"><span class="stat-label">PIXELS:</span> 10,240</span>
+                <span class="stat"><span class="stat-label">SYNC:</span> <span id="sync-indicator">LIVE</span></span>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-line"></div>
+        <p><span class="cyber-bracket">[</span> TESERSPACE <span class="cyber-bracket">]</span> © 2026 — A COLLABORATIVE ART EXPERIMENT</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
