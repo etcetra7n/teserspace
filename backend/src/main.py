@@ -53,7 +53,7 @@ def fetch():
     return {
         "data": doc.to_dict().get("data", {})
     }
-
+'''
 @app.get('/reset')
 def reset():
     data = {}
@@ -65,3 +65,4 @@ def reset():
     return {
         "text": "canvas reset",
     }
+'''
