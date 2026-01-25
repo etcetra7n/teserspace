@@ -1,0 +1,2 @@
+gcloud builds submit
+pause
